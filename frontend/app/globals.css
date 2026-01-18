@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  :root {
+    --header-height: 80px;
+  }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    @apply bg-background text-text-primary;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    padding-top: var(--header-height) !important;
+  }
+  main > section:first-child {
+    margin-top: calc(-1 * var(--header-height)) !important;
+    padding-top: var(--header-height) !important;
+    margin-bottom: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  /* Убираем все возможные отступы у первой секции на главной странице */
+  body > main > section:first-of-type {
+    margin: 0 !important;
+    padding: 0 !important;
+    margin-top: calc(-1 * var(--header-height)) !important;
+    padding-top: var(--header-height) !important;
+  }
+  /* Убираем отступы у всех секций внутри main */
+  main section {
+    margin-top: 0 !important;
+  }
+  main > section:first-child {
+    margin-top: 0 !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Hover lift effect */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Gradient animation */
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  .gradient-animate {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+  
+  /* Animation delays */
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+  
+  /* Card hover effects */
+  .card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Glow effect for primary color */
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(119, 203, 85, 0.3);
+  }
+  
+  .glow-primary:hover {
+    box-shadow: 0 0 30px rgba(119, 203, 85, 0.5);
+  }
+  
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #77CB55;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2C622C;
+}
